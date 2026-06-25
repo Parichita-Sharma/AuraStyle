@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuraStyle — Search by feeling, not filters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wordmark">AURA<span class="wordmark-accent">STYLE</span></div>
+  <p class="tagline">search by feeling, not filters</p>
+</header>
+
+<section class="hero">
+  <h1 class="hero-line">
+    Describe the look.<br>
+    <em>Not the label.</em>
+  </h1>
+
+  <form id="search-form" class="search-shell">
+    <div class="search-bar">
+      <input
+        type="text"
+        id="text-query"
+        placeholder="e.g. 'something for a rainy autumn coffee run' or 'rust-toned oversized layers'"
+        autocomplete="off"
+      >
+
+      <button type="button" id="mic-btn" class="icon-btn" title="Voice search" aria-label="Voice search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/>
+          <path d="M19 11a7 7 0 0 1-14 0"/>
+          <path d="M12 18v3"/>
+        </svg>
+      </button>
+
+      <label for="image-upload" class="icon-btn" title="Search with an image" aria-label="Upload image">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <path d="M17 8l-5-5-5 5"/>
+          <path d="M12 3v12"/>
+        </svg>
+      </label>
+      <input type="file" id="image-upload" accept="image/*" hidden>
+
+      <button type="submit" class="search-submit">Find it</button>
+    </div>
+
+    <div id="image-preview-row" class="image-preview-row hidden">
+      <img id="image-preview" alt="Uploaded reference">
+      <span id="image-preview-name"></span>
+      <button type="button" id="remove-image" class="remove-image">remove</button>
+    </div>
+
+    <div class="filter-row">
+      <select id="filter-category">
+        <option value="">Any category</option>
+      </select>
+
+      <select id="filter-season">
+        <option value="">Any season</option>
+        <option value="Spring/Summer">Spring/Summer</option>
+        <option value="Fall/Winter">Fall/Winter</option>
+        <option value="All Season">All Season</option>
+      </select>
+
+      <input type="number" id="filter-price" placeholder="Max price (₹)" min="0">
+    </div>
+  </form>
+
+  <p id="listening-indicator" class="listening-indicator hidden">listening…</p>
+</section>
+
+<main>
+  <div class="results-meta">
+    <span id="results-count">{{ products|length }} pieces</span>
+    <span id="results-label" class="results-label">browse the catalog</span>
+  </div>
+
+  <div id="grid" class="masonry-grid">
+    {% for p in products %}
+    <article class="card" data-pid="{{ p.product_id }}" data-product="{{ p|tojson|forceescape }}">
+      <div class="card-image-wrap">
+        <img src="{{ url_for('static', filename='product_images/' + p.image_file) }}" alt="{{ p.title }}" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-category">{{ p.category }}</p>
+        <h3 class="card-title">{{ p.title }}</h3>
+        <p class="card-meta">{{ p.color }} · {{ p.material }}</p>
+        <p class="card-price">₹{{ "{:,}".format(p.price_inr) }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <p id="empty-state" class="empty-state hidden">
+    Nothing matched that closely. Try describing the mood, fabric, or color instead of a category.
+  </p>
+</main>
+
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+    <div class="modal-image-wrap">
+      <img id="modal-image" src="" alt="">
+    </div>
+    <div class="modal-body">
+      <p id="modal-category" class="modal-category"></p>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-price" class="modal-price"></p>
+      <div class="modal-divider"></div>
+      <dl class="modal-specs">
+        <dt>Color</dt>
+        <dd id="modal-color"></dd>
+        <dt>Material</dt>
+        <dd id="modal-material"></dd>
+        <dt>Season</dt>
+        <dd id="modal-season"></dd>
+        <dt>Sizes</dt>
+        <dd id="modal-sizes"></dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+</body>
+</html>

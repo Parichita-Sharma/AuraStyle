@@ -1,0 +1,71 @@
+product_id,title,category,color,price_inr,material,season,sizes,image_file
+1,Minimal Pink Dress,dress,Pink,3859,Cotton-Linen Blend,Spring/Summer,L;S;XS;M,p001.jpg
+2,Weekend Blush Pink Dress,dress,Blush Pink,2950,Viscose Blend,Fall/Winter,XS;XL;L;S,p002.jpg
+3,Minimal Blush Pink Dress,dress,Blush Pink,4778,Crepe,Spring/Summer,S;L;XS,p003.jpg
+4,Essential Pink Dress,dress,Pink,2639,Satin Blend,Spring/Summer,L;XS;XL,p004.jpg
+5,Weekend Blue Dress,dress,Blue,4923,Cotton-Linen Blend,Spring/Summer,S;L;XL,p005.jpg
+6,Heritage Blue Dress,dress,Blue,3141,Viscose Blend,Spring/Summer,XS;L;S;M,p006.jpg
+7,Slim-Fit Black Dress,dress,Black,4352,Crepe,All Season,L;S;XS;XL;M,p007.jpg
+8,Essential Black Hat,hat,Black,441,Wool Blend,Fall/Winter,One Size,p008.jpg
+9,Boxy Brown Hat,hat,Brown,765,Straw Weave,All Season,One Size,p009.jpg
+10,Oversized Red Hat,hat,Red,504,Cotton Twill,All Season,One Size,p010.jpg
+11,Cropped Blue Hat,hat,Blue,1034,Wool Blend,Spring/Summer,One Size,p011.jpg
+12,Cropped Black Hat,hat,Black,1218,Straw Weave,Fall/Winter,One Size,p012.jpg
+13,Classic Olive Green Hat,hat,Olive Green,1153,Cotton Twill,Fall/Winter,One Size,p013.jpg
+14,Boxy Grey Hat,hat,Grey,1283,Wool Blend,Fall/Winter,One Size,p014.jpg
+15,Heritage Navy Blue Long Sleeve Top,longsleeve,Navy Blue,1176,Ribbed Knit,Fall/Winter,XS;XL;S;M,p015.jpg
+16,Relaxed Red Long Sleeve Top,longsleeve,Red,2088,100% Cotton,Spring/Summer,XL;M;XS,p016.jpg
+17,Oversized Black Long Sleeve Top,longsleeve,Black,1941,Cotton Blend,All Season,XL;S;M;L;XS,p017.jpg
+18,Heritage Plum Long Sleeve Top,longsleeve,Plum,2004,Ribbed Knit,Fall/Winter,XL;XS;M;L;S,p018.jpg
+19,Weekend Tan Long Sleeve Top,longsleeve,Tan,1340,100% Cotton,Spring/Summer,S;XS;L,p019.jpg
+20,Classic Grey Long Sleeve Top,longsleeve,Grey,1721,Cotton Blend,Fall/Winter,XS;S;L;M,p020.jpg
+21,Minimal Navy Blue Long Sleeve Top,longsleeve,Navy Blue,944,Ribbed Knit,Fall/Winter,XL;S;L;XS;M,p021.jpg
+22,Relaxed Black Jacket,outwear,Black,4670,Denim,All Season,L;XS;S;M;XL,p022.jpg
+23,Weekend Black Jacket,outwear,Black,6496,Cotton Twill,Spring/Summer,XS;S;M;L;XL,p023.jpg
+24,Minimal Pink Jacket,outwear,Pink,6054,Faux Leather,All Season,XS;L;XL;S;M,p024.jpg
+25,Classic Yellow Jacket,outwear,Yellow,2958,Wool Blend,Fall/Winter,L;S;XS;XL,p025.jpg
+26,Everyday White Jacket,outwear,White,3974,Denim,Spring/Summer,XL;L;M,p026.jpg
+27,Weekend Pink Jacket,outwear,Pink,6575,Cotton Twill,Spring/Summer,L;M;S,p027.jpg
+28,Slim-Fit Black Jacket,outwear,Black,2575,Faux Leather,Fall/Winter,XL;S;XS;L;M,p028.jpg
+29,Minimal Black Pants,pants,Black,1803,Denim,Spring/Summer,M;S;XS,p029.jpg
+30,Everyday Black Pants,pants,Black,1507,Cotton Blend,All Season,L;XL;M;S,p030.jpg
+31,Cropped Black Pants,pants,Black,2493,Cotton Twill,Fall/Winter,L;XL;M,p031.jpg
+32,Slim-Fit Denim Blue Pants,pants,Denim Blue,1429,Denim,All Season,M;L;S,p032.jpg
+33,Classic Black Pants,pants,Black,2709,Cotton Blend,Spring/Summer,XS;L;S;XL;M,p033.jpg
+34,Boxy Red Pants,pants,Red,1970,Cotton Twill,All Season,XL;S;XS;L,p034.jpg
+35,Relaxed Grey Pants,pants,Grey,1544,Denim,All Season,XS;S;M,p035.jpg
+36,Relaxed Grey Shirt,shirt,Grey,2232,Cotton Blend,All Season,M;XS;L;S,p036.jpg
+37,Weekend Denim Blue Shirt,shirt,Denim Blue,1626,100% Cotton,All Season,L;S;M;XL;XS,p037.jpg
+38,Heritage Grey Shirt,shirt,Grey,2487,Cotton-Linen Blend,All Season,M;XS;L;S,p038.jpg
+39,Vintage-Wash Blue Shirt,shirt,Blue,2639,Cotton Blend,Spring/Summer,XL;L;XS,p039.jpg
+40,Tailored Tan Shirt,shirt,Tan,1482,100% Cotton,Fall/Winter,XL;XS;M;L,p040.jpg
+41,Weekend Navy Blue Shirt,shirt,Navy Blue,1758,Cotton-Linen Blend,Fall/Winter,XL;S;M,p041.jpg
+42,Vintage-Wash Tan Shirt,shirt,Tan,1642,Cotton Blend,Spring/Summer,XS;S;L,p042.jpg
+43,Everyday Grey Shoes,shoes,Grey,5654,Faux Leather,All Season,6;11;9;10,p043.jpg
+44,Slim-Fit Navy Blue Shoes,shoes,Navy Blue,4795,Canvas,Fall/Winter,6;9;11;8,p044.jpg
+45,Studio Black Shoes,shoes,Black,4768,Knit Mesh,Fall/Winter,6;9;10;8,p045.jpg
+46,Slim-Fit Black Shoes,shoes,Black,2772,Faux Leather,Spring/Summer,9;8;10;11,p046.jpg
+47,Vintage-Wash Grey Shoes,shoes,Grey,3429,Canvas,All Season,9;10;6;11,p047.jpg
+48,Classic Black Shoes,shoes,Black,4527,Knit Mesh,All Season,9;7;10;11,p048.jpg
+49,Everyday Rust Orange Shoes,shoes,Rust Orange,3130,Faux Leather,All Season,11;8;10;9,p049.jpg
+50,Tailored White Shorts,shorts,White,1676,Denim,Spring/Summer,M;L;XS,p050.jpg
+51,Heritage Green Shorts,shorts,Green,1374,Cotton Blend,All Season,XL;XS;S;M;L,p051.jpg
+52,Classic Blue Shorts,shorts,Blue,941,Cotton Twill,Fall/Winter,L;M;XL,p052.jpg
+53,Relaxed Black Shorts,shorts,Black,1303,Denim,All Season,S;XL;L,p053.jpg
+54,Tailored Grey Shorts,shorts,Grey,1464,Cotton Blend,All Season,L;S;XS;M;XL,p054.jpg
+55,Studio Denim Blue Shorts,shorts,Denim Blue,1439,Cotton Twill,All Season,XS;S;M,p055.jpg
+56,Studio Green Shorts,shorts,Green,1035,Denim,All Season,XS;S;M;L,p056.jpg
+57,Slim-Fit Black Skirt,skirt,Black,2039,Crepe,All Season,L;XL;XS,p057.jpg
+58,Vintage-Wash Blush Pink Skirt,skirt,Blush Pink,2273,Cotton-Linen Blend,All Season,L;XL;XS;S,p058.jpg
+59,Essential Green Skirt,skirt,Green,2444,Denim,Fall/Winter,S;M;L,p059.jpg
+60,Tailored Black Skirt,skirt,Black,1017,Crepe,Fall/Winter,XL;S;L;XS,p060.jpg
+61,Slim-Fit Black Skirt,skirt,Black,1575,Cotton-Linen Blend,Fall/Winter,XS;S;XL;L,p061.jpg
+62,Essential Blue Skirt,skirt,Blue,2137,Denim,Spring/Summer,S;XL;L,p062.jpg
+63,Oversized Pink Skirt,skirt,Pink,1519,Crepe,Spring/Summer,XS;L;XL,p063.jpg
+64,Studio Pink T-Shirt,t-shirt,Pink,868,100% Cotton,Spring/Summer,XL;L;S;XS,p064.jpg
+65,Boxy Pink T-Shirt,t-shirt,Pink,1476,Organic Cotton,Spring/Summer,XS;XL;S;L;M,p065.jpg
+66,Classic Black T-Shirt,t-shirt,Black,1017,Cotton Blend,All Season,XL;L;S;M;XS,p066.jpg
+67,Weekend Grey T-Shirt,t-shirt,Grey,1049,100% Cotton,Spring/Summer,XS;M;XL;L,p067.jpg
+68,Boxy Red T-Shirt,t-shirt,Red,1048,Organic Cotton,Fall/Winter,XS;M;L;S;XL,p068.jpg
+69,Classic Grey T-Shirt,t-shirt,Grey,587,Cotton Blend,Spring/Summer,XL;XS;S;L,p069.jpg
+70,Relaxed Grey T-Shirt,t-shirt,Grey,1223,100% Cotton,All Season,S;L;XL,p070.jpg
