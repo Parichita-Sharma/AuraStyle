@@ -98,7 +98,7 @@ project/
     └── index.html
 ```
 
-## Known limitations (worth saying out loud in a viva/demo)
+## Known limitations
 
 - Similarity search does a full collection scan inside the aggregation
   pipeline — fine for a catalog of dozens to low hundreds of items, but
