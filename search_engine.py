@@ -1,18 +1,4 @@
-"""
-Does the actual similarity search against mongo.
-
-Plain self-hosted MongoDB doesn't have a native vector index like Atlas
-Search does, so cosine similarity is computed by hand inside an
-aggregation pipeline using $zip + $multiply + $sum, which is basically a
-manual dot product (vectors are already normalized in clip_engine.py so
-dot product == cosine similarity here).
-
-This obviously doesn't scale to a huge catalog (no ANN index, it's a
-full scan every query) but for a project-scale catalog it's instant and
-it's honestly closer to what the "multi-dimensional mathematical
-similarity queries via aggregated calculation pipelines" idea in the
-brief is asking for than just calling Atlas Search would be.
-"""
+"
 
 from db import products_col
 

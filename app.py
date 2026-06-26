@@ -5,9 +5,11 @@ from flask import Flask, jsonify, render_template, request
 
 import clip_engine
 import search_engine
-from db import products_col
+from db import db, products_col
 
 app = Flask(__name__)
+
+reviews_col = db["reviews"]
 
 UPLOAD_DIR = os.path.join(app.root_path, "static", "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -70,6 +72,22 @@ def api_search():
 def api_categories():
     cats = products_col.distinct("category")
     return jsonify(sorted(cats))
+
+
+@app.route("/api/reviews/<int:product_id>")
+def api_reviews(product_id):
+    reviews = list(reviews_col.find({"product_id": product_id}, {"_id": 0}))
+
+    if not reviews:
+        return jsonify({"average_rating": None, "count": 0, "reviews": []})
+
+    average = sum(r["rating"] for r in reviews) / len(reviews)
+
+    return jsonify({
+        "average_rating": round(average, 1),
+        "count": len(reviews),
+        "reviews": reviews,
+    })
 
 
 if __name__ == "__main__":

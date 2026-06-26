@@ -1,18 +1,4 @@
-"""
-Precomputes CLIP image embeddings for every product in the catalog and
-dumps them to embeddings.json (id -> 512 dim vector).
 
-Why precompute instead of running CLIP on every request:
-running the vision encoder on 70 images at request time would make every
-search take several seconds. We only need to embed the catalog once, then
-at search time we just embed the (much smaller) text/image query and
-compare against these cached vectors.
-
-Run this:
-    python scripts/build_embeddings.py
-
-Re-run it whenever products.csv changes or new images are added.
-"""
 
 import csv
 import json

@@ -1,9 +1,4 @@
-"""
-Run this once before starting the flask app for the first time, and
-again any time products.csv or embeddings.json change.
 
-    python seed_db.py
-"""
 
 import os
 

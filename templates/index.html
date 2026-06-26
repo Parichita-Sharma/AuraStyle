@@ -13,6 +13,13 @@
 <header class="topbar">
   <div class="wordmark">AURA<span class="wordmark-accent">STYLE</span></div>
   <p class="tagline">search by feeling, not filters</p>
+  <button id="bag-btn" class="bag-btn" aria-label="Shopping bag">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M6 7h12l1.5 13.5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5L6 7z"/>
+      <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+    </svg>
+    <span id="bag-count" class="bag-count hidden">0</span>
+  </button>
 </header>
 
 <section class="hero">
@@ -111,7 +118,16 @@
     <div class="modal-body">
       <p id="modal-category" class="modal-category"></p>
       <h2 id="modal-title" class="modal-title"></h2>
+
+      <div class="modal-rating-row">
+        <span id="modal-rating-stars" class="modal-rating-stars"></span>
+        <span id="modal-rating-text" class="modal-rating-text"></span>
+      </div>
+
       <p id="modal-price" class="modal-price"></p>
+
+      <button id="modal-add-to-bag" class="add-to-bag-btn">Add to Bag</button>
+
       <div class="modal-divider"></div>
       <dl class="modal-specs">
         <dt>Color</dt>
@@ -123,6 +139,15 @@
         <dt>Sizes</dt>
         <dd id="modal-sizes"></dd>
       </dl>
+
+      <div class="modal-divider"></div>
+
+      <div class="reviews-section">
+        <h3 class="reviews-heading">Customer Reviews</h3>
+        <div id="reviews-list" class="reviews-list">
+          <p class="reviews-loading">loading reviews…</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>

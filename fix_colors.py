@@ -1,21 +1,3 @@
-"""
-fixes the color (and material, where it's visually obvious) fields in
-products.csv by actually looking at each image with CLIP, instead of the
-original build_catalog.py which just assigned colors randomly.
-
-this is a zero-shot classification trick: embed the image once, embed
-a fixed list of candidate color phrases, and see which one the image is
-closest to. same idea as the search itself, just turned around to
-classify instead of retrieve.
-
-run this AFTER build_embeddings.py (needs clip loaded once more, takes
-under a minute for ~70 images)
-
-    python fix_colors.py
-
-it rewrites data/products.csv in place. back up the old one first if
-you want to compare before/after.
-"""
 
 import csv
 import os

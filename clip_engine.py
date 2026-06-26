@@ -1,11 +1,4 @@
-"""
-Thin wrapper around the CLIP model for turning a search query (text,
-image, or both) into a vector we can compare against the precomputed
-product embeddings.
 
-Loaded once at app startup (see app.py) - loading the model takes a
-couple seconds so we don't want to do it per-request.
-"""
 
 import torch
 from PIL import Image
@@ -52,15 +45,7 @@ def embed_image(image_path):
 
 
 def embed_query(text=None, image_path=None, text_weight=0.5):
-    """
-    Builds a single query vector from text and/or image input.
-
-    If both are given, blends them - text_weight controls how much the
-    text side counts (0.5 = equal blend). CLIP puts text and image
-    embeddings in the same space so averaging them actually works
-    reasonably well in practice, this is the same trick used in a few
-    multimodal search writeups.
-    """
+    
     if text and image_path:
         t = torch.tensor(embed_text(text))
         i = torch.tensor(embed_image(image_path))

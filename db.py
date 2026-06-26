@@ -1,11 +1,4 @@
-"""
-Mongo connection + one-time catalog loader.
 
-Schema is intentionally a bit irregular across documents (matches the
-brief) - sizes is a list, but a hat only has one size, shoes use numeric
-sizes vs letter sizes for clothing, etc. Nothing fancy, just stored as-is
-from the csv.
-"""
 
 import csv
 import os

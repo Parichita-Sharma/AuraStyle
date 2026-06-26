@@ -27,17 +27,41 @@ const modalColor = document.getElementById("modal-color");
 const modalMaterial = document.getElementById("modal-material");
 const modalSeason = document.getElementById("modal-season");
 const modalSizes = document.getElementById("modal-sizes");
+const modalRatingStars = document.getElementById("modal-rating-stars");
+const modalRatingText = document.getElementById("modal-rating-text");
+const modalAddToBag = document.getElementById("modal-add-to-bag");
+const reviewsList = document.getElementById("reviews-list");
+
+const bagBtn = document.getElementById("bag-btn");
+const bagCount = document.getElementById("bag-count");
 
 // keyed by product_id -> full product object, so the modal can look
 // up details for both server-rendered cards and freshly searched ones
 // without firing another request
 const productCache = {};
 
+// bag is intentionally just in-memory for this demo - resets on page
+// reload. a real cart would need a backend session or user account,
+// which is out of scope here (brief just asked for the add-to-bag
+// interaction, not real checkout)
+let bagItems = [];
+let currentModalProduct = null;
+
 let pendingImageFile = null;
 
 // ---------- product detail modal ----------
 
+function renderStars(rating) {
+  const rounded = Math.round(rating * 2) / 2; // nearest half star
+  const full = Math.floor(rounded);
+  const half = rounded - full === 0.5;
+  const empty = 5 - full - (half ? 1 : 0);
+  return "★".repeat(full) + (half ? "⯨" : "") + "☆".repeat(empty);
+}
+
 function openModal(product) {
+  currentModalProduct = product;
+
   modalImage.src = `/static/product_images/${product.image_file}`;
   modalImage.alt = product.title;
   modalCategory.textContent = product.category;
@@ -50,13 +74,56 @@ function openModal(product) {
   const sizes = Array.isArray(product.sizes) ? product.sizes : String(product.sizes).split(";");
   modalSizes.textContent = sizes.join(", ");
 
+  // reset add-to-bag button in case this product was already added in
+  // a previous modal open
+  modalAddToBag.textContent = "Add to Bag";
+  modalAddToBag.classList.remove("added");
+
   modalOverlay.classList.remove("hidden");
   document.body.style.overflow = "hidden"; // stop background scroll while modal's open
+
+  loadReviews(product.product_id);
 }
 
 function closeModal() {
   modalOverlay.classList.add("hidden");
   document.body.style.overflow = "";
+  currentModalProduct = null;
+}
+
+async function loadReviews(productId) {
+  reviewsList.innerHTML = `<p class="reviews-loading">loading reviews…</p>`;
+  modalRatingStars.textContent = "";
+  modalRatingText.textContent = "";
+
+  let data;
+  try {
+    const res = await fetch(`/api/reviews/${productId}`);
+    data = await res.json();
+  } catch (err) {
+    reviewsList.innerHTML = `<p class="reviews-loading">couldn't load reviews</p>`;
+    return;
+  }
+
+  if (!data.count) {
+    modalRatingText.textContent = "No reviews yet";
+    reviewsList.innerHTML = `<p class="reviews-loading">Be the first to review this piece.</p>`;
+    return;
+  }
+
+  modalRatingStars.textContent = renderStars(data.average_rating);
+  modalRatingText.textContent = `${data.average_rating} · ${data.count} review${data.count === 1 ? "" : "s"}`;
+
+  reviewsList.innerHTML = data.reviews.map((r) => `
+    <div class="review-item">
+      <div class="review-top-row">
+        <span class="review-stars">${renderStars(r.rating)}</span>
+        <span class="review-date">${r.date}</span>
+      </div>
+      <p class="review-name-row">${r.reviewer_name}${r.verified_purchase ? ' <span class="review-verified">· verified purchase</span>' : ""}</p>
+      <p class="review-text">${r.text}</p>
+    </div>
+  `).join("");
 }
 
 modalClose.addEventListener("click", closeModal);
@@ -87,6 +154,37 @@ document.querySelectorAll(".card[data-product]").forEach((card) => {
   } catch (err) {
     console.warn("couldn't parse product data for card", card.dataset.pid);
   }
+});
+
+// ---------- shopping bag (ui only, no persistence/checkout) ----------
+
+function updateBagCount() {
+  if (bagItems.length === 0) {
+    bagCount.classList.add("hidden");
+  } else {
+    bagCount.classList.remove("hidden");
+    bagCount.textContent = bagItems.length;
+  }
+}
+
+modalAddToBag.addEventListener("click", () => {
+  if (!currentModalProduct) return;
+
+  bagItems.push(currentModalProduct);
+  updateBagCount();
+
+  modalAddToBag.textContent = "Added ✓";
+  modalAddToBag.classList.add("added");
+});
+
+bagBtn.addEventListener("click", () => {
+  if (bagItems.length === 0) {
+    alert("Your bag is empty.");
+    return;
+  }
+  const total = bagItems.reduce((sum, p) => sum + Number(p.price_inr), 0);
+  const lines = bagItems.map((p) => `• ${p.title} — ₹${Number(p.price_inr).toLocaleString("en-IN")}`);
+  alert(`In your bag (${bagItems.length}):\n\n${lines.join("\n")}\n\nTotal: ₹${total.toLocaleString("en-IN")}`);
 });
 
 // ---------- populate category dropdown from the api ----------
